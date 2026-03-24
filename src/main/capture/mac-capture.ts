@@ -3,7 +3,7 @@ import { app } from 'electron'
 import path from 'path'
 import { logger } from '../utils/logger'
 
-export function startMacCapture(onChunk: (chunk: Buffer) => void): () => void {
+export function startMacCapture(onChunk: (chunk: Buffer) => void, onError?: (err: Error) => void): () => void {
   const helperName = 'MacAudioCapture'
   const helperPath = app.isPackaged
     ? path.join(process.resourcesPath, helperName)
@@ -20,11 +20,7 @@ export function startMacCapture(onChunk: (chunk: Buffer) => void): () => void {
 
     logger.info({ helperPath, restartCount }, 'Launching macOS audio capture')
 
-    process_ = spawn(helperPath, [
-      '--app', 'zoom.us',
-      '--samplerate', '16000',
-      '--format', 'pcm16'
-    ])
+    process_ = spawn(helperPath, ['--samplerate', '16000'])
 
     process_.stdout?.on('data', (data: Buffer) => {
       onChunk(data)
@@ -45,6 +41,7 @@ export function startMacCapture(onChunk: (chunk: Buffer) => void): () => void {
         setTimeout(launch, delay)
       } else {
         logger.error({ restartCount }, 'Mac audio capture max restarts reached')
+        if (onError) onError(new Error('Mac audio capture failed after maximum restart attempts'))
       }
     })
 

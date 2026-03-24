@@ -45,22 +45,30 @@
     "directories": {
       "output": "dist"
     },
-    "extraResources": [
-      {
-        "from": "resources/",
-        "to": ".",
-        "filter": [
-          "**/*"
-        ]
-      }
-    ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "extraResources": [
+        { "from": "resources/AudioCapture.exe", "to": "." },
+        { "from": "resources/icon.png", "to": "." }
+      ]
     },
     "mac": {
-      "target": "dmg",
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] }
+      ],
+      "category": "public.app-category.business",
       "entitlements": "build/entitlements.mac.plist",
-      "entitlementsInherit": "build/entitlements.mac.plist"
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "extraResources": [
+        { "from": "resources/MacAudioCapture", "to": "." },
+        { "from": "resources/icon.png", "to": "." }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Sales Copilot needs microphone access to capture call audio when Zoom is not detected.",
+        "NSScreenCaptureUsageDescription": "Sales Copilot captures Zoom audio via ScreenCaptureKit to provide real-time coaching."
+      }
     }
   },
   "pnpm": {

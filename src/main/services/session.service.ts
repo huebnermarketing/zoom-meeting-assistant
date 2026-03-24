@@ -51,11 +51,17 @@ export class SessionService {
       )
 
       // Start audio capture
-      this.stopCaptureFn = startCapture((chunk: Buffer) => {
-        if (this.transcriptionSession) {
-          this.transcriptionSession.sendAudio(chunk)
+      this.stopCaptureFn = startCapture(
+        (chunk: Buffer) => {
+          if (this.transcriptionSession) {
+            this.transcriptionSession.sendAudio(chunk)
+          }
+        },
+        (err: Error) => {
+          logger.error({ err: err.message, sessionId }, 'Audio capture fatal error')
+          onEvent({ type: 'status', data: { status: 'error', message: err.message } })
         }
-      })
+      )
 
       onEvent({ type: 'status', data: { status: 'active', message: 'Listening...' } })
       logger.info({ sessionId }, 'Session started')

@@ -3,7 +3,7 @@ import { app } from 'electron'
 import path from 'path'
 import { logger } from '../utils/logger'
 
-export function startWindowsCapture(onChunk: (chunk: Buffer) => void): () => void {
+export function startWindowsCapture(onChunk: (chunk: Buffer) => void, onError?: (err: Error) => void): () => void {
   const helperName = 'AudioCapture.exe'
   const helperPath = app.isPackaged
     ? path.join(process.resourcesPath, helperName)
@@ -46,6 +46,7 @@ export function startWindowsCapture(onChunk: (chunk: Buffer) => void): () => voi
         setTimeout(launch, delay)
       } else {
         logger.error({ restartCount }, 'Audio capture max restarts reached')
+        if (onError) onError(new Error('Windows audio capture failed after maximum restart attempts'))
       }
     })
 
