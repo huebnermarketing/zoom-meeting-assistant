@@ -1,0 +1,2 @@
+C:\Users\Jay Pandya\Desktop\claude demo\zoom assistant sales team'\native\windows\bin\Release\net8.0\win-x64\publish\AudioCapture.pdb
+C:\Users\Jay Pandya\Desktop\claude demo\zoom assistant sales team'\native\windows\bin\Release\net8.0\win-x64\publish\AudioCapture.exe

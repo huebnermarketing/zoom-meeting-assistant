@@ -1,0 +1,441 @@
+================================================================================
+                         STATEMENT OF WORK (SOW)
+================================================================================
+
+Project:        Sales Copilot - AI-Powered Zoom Call Assistant
+Client:         Rivulet IQ Pvt Ltd (White Label IQ)
+Prepared By:    Jay Pandya
+Date:           March 24, 2026
+Version:        1.0
+
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
+
+1.1 Purpose
+-----------
+Develop a desktop application ("Sales Copilot") that provides real-time
+AI-powered assistance to sales representatives during Zoom calls. The
+application captures system audio, transcribes prospect speech, and delivers
+contextual response suggestions based on company policies and sales best
+practices.
+
+1.2 Business Problem
+--------------------
+Sales representatives at Rivulet IQ currently face the following challenges:
+
+  - Inability to recall specific company policies during live calls
+  - Slow response time when prospects raise objections or ask detailed questions
+  - Inconsistent answers across the sales team
+  - No real-time coaching or support during active calls
+  - Manual note-taking distracts from conversation flow
+
+1.3 Proposed Solution
+---------------------
+A single Electron desktop application that runs alongside Zoom with:
+
+  - One-click audio capture from system audio
+  - Real-time speech-to-text transcription via OpenAI Whisper
+  - AI-generated response suggestions via OpenAI GPT
+  - Company policy knowledge base embedded in AI context
+  - Local-only data storage with encrypted settings
+  - No backend server, no cloud infrastructure, no per-call setup
+
+================================================================================
+2. SCOPE OF WORK
+================================================================================
+
+2.1 In-Scope Deliverables
+-------------------------
+
+  2.1.1 Desktop Application (Electron)
+        - Cross-platform shell (Windows primary, macOS secondary)
+        - Frameless sidebar window (380px wide, always-on-top, right-aligned)
+        - System tray integration with Show/Quit menu
+        - Single-instance lock to prevent duplicate processes
+        - First-run setup wizard for initial configuration
+
+  2.1.2 Audio Capture Module
+        - Windows: C# native helper using NAudio WASAPI loopback
+        - macOS: Swift native helper using ScreenCaptureKit
+        - Output: Raw PCM 16kHz, 16-bit, mono via stdout pipe
+        - Auto-restart with exponential backoff on crash (1s, 2s, 4s)
+        - Maximum 3 restart attempts before error status
+
+  2.1.3 Transcription Service (OpenAI Whisper)
+        - 7-second audio chunk buffering
+        - Silence detection via RMS energy analysis
+        - Speech frame ratio validation
+        - Whisper hallucination filtering (70+ known patterns)
+        - Minimum word count and unique word ratio checks
+        - Duplicate transcript detection
+
+  2.1.4 AI Suggestion Engine (OpenAI GPT)
+        - Model: gpt-4.1 with fallback chain (gpt-4.1-mini, gpt-4o-mini)
+        - Smart trigger logic: only responds to questions, objections,
+          and buying signals
+        - Skip logic: returns no suggestion for filler, greetings,
+          and small talk
+        - Company policy knowledge base embedded in system prompt
+        - 3-second minimum rate limiting between API calls
+        - 8-second timeout per request
+        - Zod schema validation on all responses
+
+  2.1.5 User Interface (React + Tailwind CSS)
+
+        Status Bar:
+        - Live/Ready status indicator with pulsing dot
+        - Session timer (MM:SS format)
+        - Start/Stop Listening button
+        - Settings gear icon
+
+        Suggestion Cards:
+        - "They Asked / Say This" two-panel format
+        - Urgency color coding (red = high, amber = medium, indigo = low)
+        - Type badges (Question, Objection, Buying Signal)
+        - Click-to-copy suggestion text with "Copied!" toast
+        - Maximum 4 visible cards, oldest auto-removed
+        - 60-second fade to 50% opacity
+        - Slide-in animation (300ms ease)
+
+        Transcript Feed:
+        - Rolling feed with max 30 lines
+        - Speaker labels (Rep / Prospect) with color coding
+        - Auto-scroll to newest line
+        - Interim text display at 40% opacity
+
+        Settings Panel:
+        - OpenAI API key input
+        - Company name, product description, rep name fields
+        - Top objections textarea
+        - Speaker map swap toggle
+        - Accessible via gear icon overlay
+
+        First Run Setup:
+        - Centered wizard on initial launch
+        - All required fields with validation
+        - "Save and Start" transitions to sidebar view
+        - Sets isFirstRun flag to false
+
+  2.1.6 Local Database (SQLite)
+        - Location: OS-standard AppData/Application Support directory
+        - Tables: sessions, transcripts, suggestions
+        - WAL mode for concurrent read/write
+        - Automatic migrations on startup
+        - Timestamps stored as INTEGER (Unix ms)
+        - Bullets stored as TEXT (JSON stringified array)
+
+  2.1.7 Encrypted Settings Store
+        - Machine-specific encryption key via node-machine-id
+        - Stored fields: API key, company info, rep name, speaker map
+        - API keys masked in all log output (first 8 chars only)
+
+  2.1.8 Company Policy Knowledge Base
+        - Full Rivulet IQ policy document embedded in AI system prompt
+        - Coverage: Leave Policy, WFH Policy, Separation/Exit, Professional
+          Conduct, Referral Policy, Performance Review, POSH Policy,
+          Escalation Matrix
+        - AI constrained to answer only from embedded policies
+        - Fallback: "Check with HR at hr@rivuletiq.com" for uncovered topics
+
+  2.1.9 Native Audio Helpers (Source Code)
+        - Windows: AudioCapture.cs (.NET 8, self-contained, win-x64)
+        - macOS: MacAudioCapture.swift (Swift Package Manager, macOS 13+)
+        - Build instructions and README for each platform
+
+  2.1.10 Build and Packaging Configuration
+        - electron-vite build configuration (main, preload, renderer)
+        - TypeScript strict mode configuration (3 tsconfig files)
+        - Tailwind CSS + PostCSS configuration
+        - electron-builder configuration for Windows and macOS installers
+        - macOS entitlements plist (JIT, screen capture, library validation)
+        - .gitignore and .env.example
+
+  2.1.11 Documentation
+        - CLAUDE.md (development reference and coding standards)
+        - PROJECT_OVERVIEW.md (architecture and module documentation)
+        - Native helper README files with build instructions
+        - This Statement of Work
+
+2.2 Out of Scope
+----------------
+The following items are explicitly excluded from this engagement:
+
+  - Multi-user login or authentication system
+  - Cloud sync, remote dashboard, or web-based analytics
+  - Web browser version of the application
+  - CRM integrations (Salesforce, HubSpot, Pipedrive, etc.)
+  - Mobile applications (iOS or Android)
+  - Zoom SDK or Zoom Apps platform integration
+  - Recall.ai or third-party audio capture services
+  - Docker containers or cloud deployment infrastructure
+  - Multi-language support (English only in v1.0)
+  - Video capture or screen recording
+  - Chat or messaging features
+  - Automated testing suite
+  - CI/CD pipeline setup
+  - App Store or Microsoft Store submission
+
+================================================================================
+3. TECHNICAL SPECIFICATIONS
+================================================================================
+
+3.1 Technology Stack
+--------------------
+
+  Layer               | Technology              | Version
+  --------------------|-------------------------|----------
+  Desktop Shell       | Electron                | 28+
+  Build Tool          | electron-vite           | Latest
+  Language            | TypeScript              | Strict mode
+  UI Framework        | React                   | 18
+  Styling             | Tailwind CSS            | 4
+  State Management    | Zustand                 | Latest
+  Audio (Windows)     | C# / NAudio             | 2.2.1
+  Audio (macOS)       | Swift / ScreenCaptureKit| macOS 13+
+  Transcription       | OpenAI Whisper API      | whisper-1
+  AI Suggestions      | OpenAI GPT API          | gpt-4.1
+  Database            | better-sqlite3          | Latest
+  Settings            | electron-store          | Encrypted
+  Logging             | electron-log            | Latest
+  Validation          | Zod                     | Latest
+  Package Manager     | pnpm                    | Latest
+
+3.2 System Requirements
+-----------------------
+
+  Minimum Hardware:
+  - 4 GB RAM
+  - 200 MB disk space (application + database)
+  - Audio output device (speakers or headphones)
+  - Internet connection (for OpenAI API calls)
+
+  Supported Operating Systems:
+  - Windows 10 / 11 (primary target)
+  - macOS 13 Ventura or later (secondary target)
+
+  Required API Access:
+  - OpenAI API key with access to whisper-1 and gpt-4.1 models
+
+3.3 Architecture
+----------------
+
+  Single-process Electron application:
+
+  - Main Process (Node.js): Audio capture, API calls, database, settings
+  - Renderer Process (React): UI components, state management
+  - Preload Script: Secure IPC bridge via contextBridge
+  - Native Helpers: Platform-specific audio capture executables
+
+  Communication:
+  - Electron IPC only (no HTTP, no WebSockets, no ports)
+  - 5 request/response channels (renderer to main)
+  - 4 push event channels (main to renderer)
+
+3.4 Data Flow
+-------------
+
+  Step 1: User clicks "Start Listening"
+  Step 2: Native helper captures system audio (PCM 16kHz mono)
+  Step 3: Audio buffered in 7-second chunks
+  Step 4: Silence detection filters out quiet/noise chunks
+  Step 5: OpenAI Whisper API transcribes audio to text
+  Step 6: Hallucination filter removes known artifacts
+  Step 7: Transcript displayed in UI and saved to SQLite
+  Step 8: OpenAI GPT evaluates if response suggestion is needed
+  Step 9: If actionable: suggestion card displayed and saved
+  Step 10: If filler/small talk: skipped silently (no card)
+  Step 11: User clicks "Stop Listening" - session saved to database
+
+3.5 Data Storage
+----------------
+
+  Database File:
+  - Windows: C:\Users\{name}\AppData\Roaming\zoom-copilot\copilot.db
+  - macOS: ~/Library/Application Support/zoom-copilot/copilot.db
+
+  Tables:
+
+  sessions:
+    id (TEXT, PK), started_at (INTEGER), ended_at (INTEGER),
+    duration_seconds (INTEGER), platform (TEXT), rep_name (TEXT),
+    suggestion_count (INTEGER), transcript_count (INTEGER)
+
+  transcripts:
+    id (INTEGER, PK, AUTOINCREMENT), session_id (TEXT, FK),
+    speaker (INTEGER), text (TEXT), is_final (INTEGER),
+    confidence (REAL), created_at (INTEGER)
+
+  suggestions:
+    id (INTEGER, PK, AUTOINCREMENT), session_id (TEXT, FK),
+    type (TEXT), urgency (TEXT), headline (TEXT), suggestion (TEXT),
+    bullets (TEXT/JSON), follow_up (TEXT), triggered_by (TEXT),
+    latency_ms (INTEGER), was_helpful (INTEGER), created_at (INTEGER)
+
+3.6 Security Measures
+---------------------
+
+  - API keys encrypted at rest using machine-specific key
+  - Encryption key derived from node-machine-id (tied to hardware)
+  - API keys masked in all log files (first 8 characters + "...")
+  - No API keys stored in source code
+  - No data transmitted to external servers (except OpenAI API)
+  - All data stored locally on user's machine
+  - contextBridge used for secure IPC (no nodeIntegration in renderer)
+
+================================================================================
+4. ERROR HANDLING AND RELIABILITY
+================================================================================
+
+  Scenario                     | Handling
+  -----------------------------|------------------------------------------
+  Audio helper crashes         | Auto-restart, exponential backoff, max 3
+  Whisper API fails            | Log, skip chunk, continue next chunk
+  GPT API fails                | Fallback model chain, then skip
+  GPT model unavailable        | Try gpt-4.1 > gpt-4.1-mini > gpt-4o-mini
+  Invalid GPT response         | Zod validation rejects, no card shown
+  Audio silence/noise          | RMS + speech frame filter, skip silently
+  Duplicate transcripts        | Similarity check (>80%), skip
+  Network timeout              | 8-second timeout, graceful degradation
+  Settings corruption          | electron-store reset to defaults
+
+================================================================================
+5. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+  Requirement     | Target
+  ----------------|------------------------------------------------------
+  Latency         | Suggestion within 3-5 seconds of prospect finishing
+  Privacy         | All data local, no cloud sync, no remote access
+  Security        | Encrypted settings, masked keys, no hardcoded secrets
+  Availability    | Runs offline (except API calls), no server dependency
+  Reliability     | Auto-restart, graceful degradation, fallback models
+  Performance     | ~1 Whisper call/7s, ~1 GPT call/5s, <50MB RAM baseline
+  Storage         | ~1 MB database growth per hour of call time
+  Startup         | Application ready within 3 seconds
+  Platform        | Windows 10/11 (primary), macOS 13+ (secondary)
+
+================================================================================
+6. DELIVERABLES SUMMARY
+================================================================================
+
+  #  | Deliverable                          | Format
+  ---|--------------------------------------|---------------------------
+  1  | Electron Desktop Application         | Source code (TypeScript)
+  2  | React UI (Sidebar, Cards, Settings)  | Source code (TSX/CSS)
+  3  | Audio Capture - Windows              | Source code (C#)
+  4  | Audio Capture - macOS                | Source code (Swift)
+  5  | SQLite Database Schema + Migrations  | Source code (TypeScript)
+  6  | Company Policy Knowledge Base        | Embedded in AI prompt
+  7  | Build Configuration                  | Config files
+  8  | Development Documentation            | CLAUDE.md, README files
+  9  | Project Overview                     | PROJECT_OVERVIEW.md
+  10 | Statement of Work                    | SOW.txt (this document)
+
+================================================================================
+7. PROJECT STRUCTURE
+================================================================================
+
+  zoom-copilot/
+  |-- src/
+  |   |-- main/                  Electron main process (Node.js)
+  |   |   |-- index.ts           App entry, lifecycle
+  |   |   |-- windows.ts         Window creation, positioning
+  |   |   |-- tray.ts            System tray
+  |   |   |-- ipc/               IPC handlers (capture, settings, session)
+  |   |   |-- capture/           Audio capture (platform routing)
+  |   |   |-- services/          Whisper, GPT, session orchestrator
+  |   |   |-- db/                Database, migrations, repositories
+  |   |   |-- store/             Encrypted settings store
+  |   |   |-- utils/             Logger, error classes
+  |   |-- renderer/              React UI (Electron renderer)
+  |   |   |-- src/
+  |   |       |-- components/
+  |   |       |   |-- Sidebar/   StatusBar, SuggestionCard, TranscriptFeed
+  |   |       |   |-- Settings/  FirstRunSetup, SettingsPanel
+  |   |       |-- store/         Zustand state management
+  |   |       |-- hooks/         useIPC, useSession
+  |   |-- preload/               contextBridge (secure IPC bridge)
+  |-- native/
+  |   |-- windows/               C# WASAPI loopback helper
+  |   |-- mac/                   Swift ScreenCaptureKit helper
+  |-- build/                     macOS entitlements
+  |-- resources/                 Compiled native helpers
+  |-- src/types/index.ts         All TypeScript interfaces
+
+  Total Files: ~50 source files
+  Total Lines: ~4,000 lines of TypeScript/TSX/C#/Swift
+
+================================================================================
+8. ASSUMPTIONS AND DEPENDENCIES
+================================================================================
+
+8.1 Assumptions
+---------------
+  - Sales reps have Windows 10/11 or macOS 13+ machines
+  - Reps use Zoom for calls (audio played through system speakers)
+  - Stable internet connection available during calls
+  - OpenAI API key provided by the organization
+  - .NET 8 SDK available for compiling Windows audio helper
+  - Xcode available for compiling macOS audio helper (if needed)
+  - Company policies provided in PDF format for embedding
+
+8.2 Dependencies
+----------------
+  - OpenAI API availability and uptime
+  - OpenAI model access (whisper-1, gpt-4.1)
+  - Electron framework compatibility with target OS versions
+  - NAudio library compatibility with Windows audio subsystem
+  - ScreenCaptureKit availability on macOS 13+
+
+================================================================================
+9. RISKS AND MITIGATIONS
+================================================================================
+
+  Risk                              | Impact | Mitigation
+  ----------------------------------|--------|-------------------------------
+  OpenAI API downtime               | High   | Graceful degradation, error
+                                    |        | status shown to user
+  GPT model deprecation             | Medium | Fallback model chain, easy
+                                    |        | model swap in config
+  Whisper hallucinations            | Medium | Multi-layer filtering (RMS,
+                                    |        | speech ratio, word patterns)
+  Audio capture permission denied   | High   | Clear error message, setup
+                                    |        | instructions for user
+  API cost overruns                 | Medium | Rate limiting (7s chunks, 3s
+                                    |        | min between GPT calls)
+  Electron security vulnerability   | Low    | contextBridge, no
+                                    |        | nodeIntegration in renderer
+  Policy document changes           | Low    | Policy embedded in source,
+                                    |        | requires rebuild to update
+
+================================================================================
+10. ACCEPTANCE CRITERIA
+================================================================================
+
+  The project will be considered complete when:
+
+  1. pnpm install completes without errors
+  2. pnpm dev launches the Electron application
+  3. First launch displays the FirstRunSetup wizard
+  4. After saving settings, sidebar appears at right edge of screen
+  5. Sidebar stays always-on-top above Zoom and other windows
+  6. "Start Listening" begins audio capture successfully
+  7. Speaking produces transcript lines in the sidebar
+  8. Prospect questions/objections trigger relevant suggestion cards
+  9. Filler words and small talk do NOT trigger suggestion cards
+  10. Suggestion cards show "They Asked / Say This" format
+  11. Suggestions are accurate to company policies
+  12. Click-to-copy works on suggestion cards
+  13. "Stop Listening" saves the session to local SQLite database
+  14. Reopening the app remembers all settings (encrypted)
+  15. App works without any terminal commands after initial setup
+  16. No API keys appear in log files
+
+================================================================================
+
+Document:    Statement of Work - Sales Copilot v1.0
+Prepared:    March 24, 2026
+Organization: Rivulet IQ Pvt Ltd (White Label IQ)
+
+================================================================================
