@@ -22,7 +22,7 @@ The "Performance & SEO Polish" commit (1db590b) established a solid on-page SEO 
 
 ## What Is Working
 
-- **Title tag** `YourCompany — Build Smarter, Launch Faster` — 42 chars, within optimal range, brand + value prop
+- **Title tag** `YourCompany — Build Smarter, Launch Faster` — 42 chars, below 50–60 optimal range; brand + value prop present but ~8–18 chars of capacity unused (opportunity to add category keyword)
 - **Meta description** — 118 chars, below the 150–160 optimal range; includes CTA ("Start building smarter today") — consider expanding to ~150 chars
 - **Canonical** `https://yourcompany.com/` — self-referencing, correct
 - **Meta robots** `index, follow` — explicit crawl permission
@@ -193,7 +193,8 @@ The current paragraph below the H1 (`"The all-in-one platform to design, develop
 1. **Add og:image + twitter:image** — 1 hour effort, immediate social share improvement
 2. **Add FAQPage JSON-LD** — 30 min effort, enables SERP rich result
 3. **Add keyword phrase to H1 or first H2** — copy edit, 15 min effort
-4. **Expand Organization schema** — 30 min effort, brand entity signals
-5. **Expand meta description to ~150 chars** — copy edit, 10 min effort; reduces risk of Google rewriting the snippet
-6. **Add SoftwareApplication schema** (when product details finalized) — enables app-specific rich results
-7. **Add AggregateRating schema** (when real review data available)
+4. **Expand title tag to 50–60 chars** — rewrite to include category keyword while resolving og:image (item 1 rewrite); current 42 chars leaves signal capacity unused
+5. **Expand Organization schema** — 30 min effort, brand entity signals
+6. **Expand meta description to ~150 chars** — copy edit, 10 min effort; reduces risk of Google rewriting the snippet
+7. **Add SoftwareApplication schema** (when product details finalized) — enables app-specific rich results
+8. **Add AggregateRating schema** (when real review data available)
