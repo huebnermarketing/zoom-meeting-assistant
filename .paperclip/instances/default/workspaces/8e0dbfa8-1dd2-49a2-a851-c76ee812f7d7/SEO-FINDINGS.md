@@ -16,13 +16,14 @@ The "Performance & SEO Polish" commit (1db590b) established a solid on-page SEO 
 | P1 | FAQPage schema absent | FAQ rich results not eligible |
 | P2 | H1 keyword gap | No category-level search term in primary heading |
 | P2 | Organization schema incomplete | Reduced Knowledge Panel signals |
+| P3 | Meta description below optimal length (118 chars vs 150–160 target) | Higher risk of Google rewriting snippet |
 
 ---
 
 ## What Is Working
 
-- **Title tag** `YourCompany — Build Smarter, Launch Faster` — 58 chars, within optimal range, brand + value prop
-- **Meta description** — 156 chars, within 150–160 optimal range, includes CTA ("Start building smarter today")
+- **Title tag** `YourCompany — Build Smarter, Launch Faster` — 42 chars, within optimal range, brand + value prop
+- **Meta description** — 118 chars, below the 150–160 optimal range; includes CTA ("Start building smarter today") — consider expanding to ~150 chars
 - **Canonical** `https://yourcompany.com/` — self-referencing, correct
 - **Meta robots** `index, follow` — explicit crawl permission
 - **Open Graph** — og:type, og:title, og:description, og:url, og:site_name, og:locale all present
@@ -193,5 +194,6 @@ The current paragraph below the H1 (`"The all-in-one platform to design, develop
 2. **Add FAQPage JSON-LD** — 30 min effort, enables SERP rich result
 3. **Add keyword phrase to H1 or first H2** — copy edit, 15 min effort
 4. **Expand Organization schema** — 30 min effort, brand entity signals
-5. **Add SoftwareApplication schema** (when product details finalized) — enables app-specific rich results
-6. **Add AggregateRating schema** (when real review data available)
+5. **Expand meta description to ~150 chars** — copy edit, 10 min effort; reduces risk of Google rewriting the snippet
+6. **Add SoftwareApplication schema** (when product details finalized) — enables app-specific rich results
+7. **Add AggregateRating schema** (when real review data available)
