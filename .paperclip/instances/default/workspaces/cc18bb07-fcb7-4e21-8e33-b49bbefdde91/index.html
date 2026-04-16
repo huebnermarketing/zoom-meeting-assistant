@@ -6,7 +6,7 @@
   <title>YourCompany — Build Smarter, Launch Faster</title>
 
   <!-- SEO -->
-  <meta name="description" content="YourCompany — The all-in-one platform to design, develop, and grow your business online. Start building smarter today." />
+  <meta name="description" content="YourCompany is the all-in-one platform to design, develop, and grow your business online. Easy integrations, real-time analytics, and enterprise security. Start building smarter today." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yourcompany.com/" />
 
@@ -17,11 +17,16 @@
   <meta property="og:url" content="https://yourcompany.com/" />
   <meta property="og:site_name" content="YourCompany" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://yourcompany.com/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="YourCompany — Build Smarter, Launch Faster" />
   <meta name="twitter:description" content="The all-in-one platform to design, develop, and grow your business online." />
+  <meta name="twitter:image" content="https://yourcompany.com/og-cover.png" />
+  <meta name="twitter:site" content="@yourcompany" />
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='23' font-size='20' font-weight='bold' fill='white' text-anchor='middle' font-family='system-ui'>Y</text></svg>" />
@@ -305,14 +310,61 @@
     </div>
   </footer>
 
-  <!-- Structured Data -->
+  <!-- Structured Data: Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "YourCompany",
     "url": "https://yourcompany.com",
-    "description": "The all-in-one platform to design, develop, and grow your business online."
+    "description": "The all-in-one platform to design, develop, and grow your business online.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yourcompany.com/logo.png"
+    },
+    "sameAs": [
+      "https://twitter.com/yourcompany",
+      "https://linkedin.com/company/yourcompany"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "availableLanguage": "English"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is this platform about?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It helps you build and manage your business online efficiently. From website creation to analytics and team collaboration, everything is in one place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel anytime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, you can cancel your subscription at any time. No questions asked, no hidden fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We offer 24/7 support for all plans. Our team is always ready to help you succeed."
+        }
+      }
+    ]
   }
   </script>
 
