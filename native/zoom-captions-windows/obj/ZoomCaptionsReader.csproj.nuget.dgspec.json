@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/vishal.vasiya/Desktop/sales copilot/meeting-copilot/native/zoom-captions-windows/ZoomCaptionsReader.csproj": {}
+  },
+  "projects": {
+    "/Users/vishal.vasiya/Desktop/sales copilot/meeting-copilot/native/zoom-captions-windows/ZoomCaptionsReader.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/vishal.vasiya/Desktop/sales copilot/meeting-copilot/native/zoom-captions-windows/ZoomCaptionsReader.csproj",
+        "projectName": "zoom-captions",
+        "projectPath": "/Users/vishal.vasiya/Desktop/sales copilot/meeting-copilot/native/zoom-captions-windows/ZoomCaptionsReader.csproj",
+        "packagesPath": "/Users/vishal.vasiya/.nuget/packages/",
+        "outputPath": "/Users/vishal.vasiya/Desktop/sales copilot/meeting-copilot/native/zoom-captions-windows/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/vishal.vasiya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "FlaUI.Core": {
+              "target": "Package",
+              "version": "[4.0.0, )"
+            },
+            "FlaUI.UIA3": {
+              "target": "Package",
+              "version": "[4.0.0, )"
+            },
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )"
+            },
+            "System.Text.Json": {
+              "target": "Package",
+              "version": "[8.0.5, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/vishal.vasiya/.dotnet/sdk/8.0.420/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.echoiq.app",
+  "productName": "Echo IQ",
+  "directories": {
+    "output": "release"
+  },
+  "afterPack": "scripts/after-pack-sign.cjs",
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "native/screencapture/capture",
+    "native/screencapture/zoom-captions",
+    "native/screencapture/debug-captions",
+    "native/screencapture-win/**/*",
+    "!node_modules/**/node-gyp/**",
+    "!node_modules/**/*.{md,map,ts}"
+  ],
+  "asarUnpack": [
+    "node_modules/ffmpeg-static/**",
+    "node_modules/faiss-node/**",
+    "node_modules/onnxruntime-node/**",
+    "native/screencapture/**",
+    "native/screencapture-win/**"
+  ],
+  "mac": {
+    "category": "public.app-category.productivity",
+    "icon": "build/icon.icns",
+    "hardenedRuntime": false,
+    "gatekeeperAssess": false,
+    "identity": "-",
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "target": [
+      { "target": "dmg", "arch": ["x64", "arm64"] }
+    ]
+  },
+  "dmg": {
+    "contents": [
+      { "x": 130, "y": 220 },
+      { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+    ]
+  },
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico"
+  }
+}
