@@ -9,10 +9,10 @@ from config import Config
 def _cfg():
     return Config(
         orbit_mcp_url="u",
-        orbit_mcp_token="t",
         openrouter_api_key="fake-key",
         openrouter_model="test-model",
         output_file="out.json",
+        oauth_cache_file="cache.json",
     )
 
 

@@ -12,10 +12,10 @@ from config import Config
 def _cfg():
     return Config(
         orbit_mcp_url="https://example.invalid/mcp",
-        orbit_mcp_token="fake-token",
         openrouter_api_key="k",
         openrouter_model="m",
         output_file="o.json",
+        oauth_cache_file="cache.json",
     )
 
 
@@ -38,7 +38,7 @@ def patch_open_session(monkeypatch, fake_session):
     """Replace _open_session with one that yields our fake."""
 
     @asynccontextmanager
-    async def fake_open(_url, _token):
+    async def fake_open(_cfg):
         yield fake_session
 
     monkeypatch.setattr(orbit_client, "_open_session", fake_open)

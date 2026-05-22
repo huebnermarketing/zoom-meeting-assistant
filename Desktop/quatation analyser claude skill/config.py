@@ -5,19 +5,20 @@ from dataclasses import dataclass
 
 from dotenv import load_dotenv
 
-REQUIRED_KEYS = ["ORBIT_MCP_URL", "ORBIT_MCP_TOKEN", "OPENROUTER_API_KEY"]
+REQUIRED_KEYS = ["ORBIT_MCP_URL", "OPENROUTER_API_KEY"]
 
 DEFAULT_MODEL = "meta-llama/llama-3.3-70b-instruct:free"
 DEFAULT_OUTPUT_FILE = "quotation_comments.json"
+DEFAULT_OAUTH_CACHE_FILE = ".orbit_oauth_cache.json"
 
 
 @dataclass(frozen=True)
 class Config:
     orbit_mcp_url: str
-    orbit_mcp_token: str
     openrouter_api_key: str
     openrouter_model: str
     output_file: str
+    oauth_cache_file: str
 
 
 def load_config() -> Config:
@@ -34,10 +35,10 @@ def load_config() -> Config:
 
     return Config(
         orbit_mcp_url=os.environ["ORBIT_MCP_URL"],
-        orbit_mcp_token=os.environ["ORBIT_MCP_TOKEN"],
         openrouter_api_key=os.environ["OPENROUTER_API_KEY"],
         openrouter_model=os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL),
         output_file=os.environ.get("OUTPUT_FILE", DEFAULT_OUTPUT_FILE),
+        oauth_cache_file=os.environ.get("OAUTH_CACHE_FILE", DEFAULT_OAUTH_CACHE_FILE),
     )
 
 
