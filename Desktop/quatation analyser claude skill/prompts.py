@@ -4,18 +4,33 @@ EDIT THE TWO CONSTANTS BELOW BEFORE RUNNING THE SCRIPT.
 """
 
 # One or two sentences describing what makes a comment "quotation-related".
-# Example: "A comment about pricing, cost estimates, proposal amounts, quote
-# approvals, or quote revisions. Generic 'quote' (as in a citation) does NOT count."
-QUOTATION_CRITERIA = "REPLACE_ME_WITH_REAL_CRITERIA"
+QUOTATION_CRITERIA = (
+    "A comment about quotation or estimation activity for a client — "
+    "discussing the estimation sheet, hours estimates, phased pricing "
+    "breakdowns, add-on or optional scope, or reviewing/confirming a "
+    "quotation document. Generic mentions of 'quote' as a citation do NOT count."
+)
 
 # Two example YES comments and two example NO comments (used as few-shot examples).
 EXAMPLES_YES = [
-    "REPLACE_ME_WITH_YES_EXAMPLE_1",
-    "REPLACE_ME_WITH_YES_EXAMPLE_2",
+    (
+        "@Ellen Thomas I have added the hours in the Estimation sheet. "
+        "Jay Pandya prepared a document outlining two phases — Phase 1 covers "
+        "the core requirements requested by the client, Phase 2 includes our "
+        "additional recommendations and enhancements. Timelines provided for "
+        "both. Add-on hours added in a separate sheet for visibility into "
+        "the overall scope and optional items."
+    ),
+    (
+        "You are correct, and we have provided both options in the document "
+        "along with the add-ons shared previously. The hours have also been "
+        "updated in the estimation sheet. Please review the attached document "
+        "for complete visibility."
+    ),
 ]
 EXAMPLES_NO = [
-    "REPLACE_ME_WITH_NO_EXAMPLE_1",
-    "REPLACE_ME_WITH_NO_EXAMPLE_2",
+    "Logo files uploaded to the shared drive.",
+    "Standup notes from today's meeting are attached.",
 ]
 
 

@@ -40,6 +40,12 @@ def test_unedited_prompt_criteria_raises(monkeypatch):
         OPENROUTER_API_KEY="k",
     )
     cfg_module.load_config()
+    # Force the placeholder text in the prompts module so the test is
+    # independent of whatever prompts.py currently contains.
+    import prompts
+    monkeypatch.setattr(prompts, "QUOTATION_CRITERIA", "REPLACE_ME_WITH_REAL_CRITERIA")
+    monkeypatch.setattr(prompts, "EXAMPLES_YES", ["REPLACE_ME_YES_1", "REPLACE_ME_YES_2"])
+    monkeypatch.setattr(prompts, "EXAMPLES_NO", ["REPLACE_ME_NO_1", "REPLACE_ME_NO_2"])
     with pytest.raises(RuntimeError, match="QUOTATION_CRITERIA"):
         cfg_module.validate_prompts()
 
