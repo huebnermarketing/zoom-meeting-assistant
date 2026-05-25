@@ -1,0 +1,7 @@
+.venv/
+.env
+quotation_comments.json
+.orbit_oauth_cache.json
+__pycache__/
+.pytest_cache/
+*.pyc
