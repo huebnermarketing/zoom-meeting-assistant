@@ -1,9 +1,27 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useAuth } from './store/auth.store'
+import Login from './routes/Login'
+import Signup from './routes/Signup'
+
+function Guard({ children }: { children: JSX.Element }) {
+  const { user, profile, loading } = useAuth()
+  const loc = useLocation()
+  if (loading) return <div className="p-8">Loading…</div>
+  if (!user) return <Navigate to="/login" state={{ from: loc }} />
+  if (!profile) return <Navigate to="/onboarding" />
+  return children
+}
 
 export default function App() {
+  const init = useAuth(s => s.init)
+  useEffect(() => { init() }, [init])
+
   return (
     <Routes>
-      <Route path="/" element={<div className="p-8 text-lg">Hello Book Exchange</div>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/" element={<Guard><div className="p-8">Welcome</div></Guard>} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   )
