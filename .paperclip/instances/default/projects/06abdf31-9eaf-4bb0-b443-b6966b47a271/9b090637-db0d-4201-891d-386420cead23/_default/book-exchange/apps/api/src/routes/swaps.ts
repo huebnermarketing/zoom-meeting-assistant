@@ -113,13 +113,16 @@ swapsRouter.post('/', requireUser, createSwapLimiter, asyncH(async (req, res) =>
     .single()
   if (swapErr) throw ApiError.validation(swapErr.message)
 
-  // Notify the book owner
-  await supabaseAdmin.from('notifications').insert({
+  // Notify the book owner and push real-time event
+  const { data: notif } = await supabaseAdmin.from('notifications').insert({
     user_id: ownerId,
     kind: 'swap_update',
     payload: { swap_id: swap.id, action: 'requested' },
     read: false,
-  })
+  }).select().single()
+
+  const io = req.app.get('io') as IoServer | undefined
+  if (notif) io?.to(`user:${ownerId}`).emit('notification', notif)
 
   return ok(res, swap, 201)
 }))

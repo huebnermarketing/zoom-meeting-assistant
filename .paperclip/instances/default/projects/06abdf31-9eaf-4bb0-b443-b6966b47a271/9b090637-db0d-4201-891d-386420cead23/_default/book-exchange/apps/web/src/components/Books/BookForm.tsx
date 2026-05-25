@@ -25,13 +25,13 @@ export function BookForm({ onSubmit, busy }: {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <input className="w-full border rounded px-3 py-2" placeholder="Title"
+      <input data-testid="book-title" className="w-full border rounded px-3 py-2" placeholder="Title"
              value={v.title} onChange={e => setV(s => ({...s, title: e.target.value}))} required />
-      <input className="w-full border rounded px-3 py-2" placeholder="Author"
+      <input data-testid="book-author" className="w-full border rounded px-3 py-2" placeholder="Author"
              value={v.author} onChange={e => setV(s => ({...s, author: e.target.value}))} required />
       <input className="w-full border rounded px-3 py-2" placeholder="Genre (optional)"
              value={v.genre ?? ''} onChange={e => setV(s => ({...s, genre: e.target.value}))} />
-      <select className="w-full border rounded px-3 py-2"
+      <select data-testid="book-condition" className="w-full border rounded px-3 py-2"
               value={v.condition}
               onChange={e => setV(s => ({...s, condition: e.target.value as BookFormValues['condition']}))}>
         <option value="new">New</option>
@@ -43,7 +43,7 @@ export function BookForm({ onSubmit, busy }: {
                 value={v.description ?? ''} onChange={e => setV(s => ({...s, description: e.target.value}))} />
       <PhotoUploader onUploaded={url => setV(s => ({...s, photo_url: url}))} />
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <button disabled={busy} className="bg-black text-white px-4 py-2 rounded">
+      <button data-testid="book-submit" disabled={busy} className="bg-black text-white px-4 py-2 rounded">
         {busy ? 'Saving…' : 'List book'}
       </button>
     </form>

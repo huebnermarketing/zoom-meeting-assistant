@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './store/auth.store'
+import { useAppSocket } from './hooks/useAppSocket'
 import Login from './routes/Login'
 import Signup from './routes/Signup'
 import Onboarding from './routes/Onboarding'
@@ -8,6 +9,11 @@ import Home from './routes/Home'
 import AddBook from './routes/AddBook'
 import BookDetail from './routes/BookDetail'
 import MyBooks from './routes/MyBooks'
+import Swaps from './routes/Swaps'
+import SwapDetail from './routes/SwapDetail'
+import Wishlist from './routes/Wishlist'
+import Notifications from './routes/Notifications'
+import UserProfile from './routes/UserProfile'
 import { Navbar } from './components/Common/Navbar'
 
 function Guard({ children }: { children: JSX.Element }) {
@@ -29,6 +35,7 @@ function OnboardingGate() {
 export default function App() {
   const init = useAuth(s => s.init)
   useEffect(() => { init() }, [init])
+  useAppSocket()
 
   return (
     <>
@@ -41,6 +48,11 @@ export default function App() {
         <Route path="/add-book" element={<Guard><AddBook /></Guard>} />
         <Route path="/books/:id" element={<Guard><BookDetail /></Guard>} />
         <Route path="/my-books" element={<Guard><MyBooks /></Guard>} />
+        <Route path="/swaps" element={<Guard><Swaps /></Guard>} />
+        <Route path="/swaps/:id" element={<Guard><SwapDetail /></Guard>} />
+        <Route path="/wishlist" element={<Guard><Wishlist /></Guard>} />
+        <Route path="/notifications" element={<Guard><Notifications /></Guard>} />
+        <Route path="/profile/:id" element={<Guard><UserProfile /></Guard>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
