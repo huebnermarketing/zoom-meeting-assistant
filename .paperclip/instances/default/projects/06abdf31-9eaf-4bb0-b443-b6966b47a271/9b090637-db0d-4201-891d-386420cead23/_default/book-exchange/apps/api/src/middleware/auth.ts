@@ -9,7 +9,7 @@ declare module 'express-serve-static-core' {
 
 const secret = new TextEncoder().encode(env.SUPABASE_JWT_SECRET)
 
-export const requireUser: RequestHandler = async (req, res, next) => {
+export const requireUser: RequestHandler = async (req, _res, next) => {
   try {
     const auth = req.headers.authorization
     if (!auth?.startsWith('Bearer ')) throw ApiError.authRequired()
@@ -19,7 +19,6 @@ export const requireUser: RequestHandler = async (req, res, next) => {
     req.user = { id: payload.sub as string, email: payload.email as string | undefined }
     next()
   } catch (e) {
-    const err = e instanceof ApiError ? e : ApiError.authRequired()
-    res.status(err.status).json({ ok: false, error: { code: err.code, message: err.message } })
+    next(e instanceof ApiError ? e : ApiError.authRequired())
   }
 }
