@@ -25,11 +25,12 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
-  await deleteTestUser(userA.id).catch(() => {})
-  await deleteTestUser(userB.id).catch(() => {})
+  if (userA) await deleteTestUser(userA.id).catch(() => {})
+  if (userB) await deleteTestUser(userB.id).catch(() => {})
 })
 
 test('notification badge increments in real-time when User B requests User A\'s book', async ({ browser }) => {
+  test.skip(!SUPABASE_CONFIGURED, 'Supabase credentials not configured')
   // Open two browser contexts so we can have both users active
   const ctxA: BrowserContext = await browser.newContext()
   const ctxB: BrowserContext = await browser.newContext()

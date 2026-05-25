@@ -29,11 +29,12 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
-  await deleteTestUser(userA.id).catch(() => {})
-  await deleteTestUser(userB.id).catch(() => {})
+  if (userA) await deleteTestUser(userA.id).catch(() => {})
+  if (userB) await deleteTestUser(userB.id).catch(() => {})
 })
 
 test('wishlist match: User B listing matching book triggers notification for User A', async ({ page }) => {
+  test.skip(!SUPABASE_CONFIGURED, 'Supabase credentials not configured')
   // ---------- Step 1: User A adds wishlist entry ----------
   await loginAs(page, userA)
   await page.goto('/wishlist')

@@ -32,11 +32,12 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
-  await deleteTestUser(userA.id).catch(() => {})
-  await deleteTestUser(userB.id).catch(() => {})
+  if (userA) await deleteTestUser(userA.id).catch(() => {})
+  if (userB) await deleteTestUser(userB.id).catch(() => {})
 })
 
 test('full swap lifecycle: request → accept → chat → confirm → review', async ({ page }) => {
+  test.skip(!SUPABASE_CONFIGURED, 'Supabase credentials not configured')
   // ---------- Step 1: User A requests User B's book ----------
   await loginAs(page, userA)
   await page.goto(`/books/${bookB.id}`)
