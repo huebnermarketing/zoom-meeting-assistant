@@ -4,8 +4,11 @@ import { useAuth } from './store/auth.store'
 import Login from './routes/Login'
 import Signup from './routes/Signup'
 import Onboarding from './routes/Onboarding'
-import AddBook from './routes/AddBook'
 import Home from './routes/Home'
+import AddBook from './routes/AddBook'
+import BookDetail from './routes/BookDetail'
+import MyBooks from './routes/MyBooks'
+import { Navbar } from './components/Common/Navbar'
 
 function Guard({ children }: { children: JSX.Element }) {
   const { user, profile, loading } = useAuth()
@@ -28,13 +31,18 @@ export default function App() {
   useEffect(() => { init() }, [init])
 
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/onboarding" element={<OnboardingGate />} />
-      <Route path="/" element={<Guard><Home /></Guard>} />
-      <Route path="/add-book" element={<Guard><AddBook /></Guard>} />
-      <Route path="*" element={<Navigate to="/" />} />
-    </Routes>
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<OnboardingGate />} />
+        <Route path="/" element={<Guard><Home /></Guard>} />
+        <Route path="/add-book" element={<Guard><AddBook /></Guard>} />
+        <Route path="/books/:id" element={<Guard><BookDetail /></Guard>} />
+        <Route path="/my-books" element={<Guard><MyBooks /></Guard>} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </>
   )
 }
