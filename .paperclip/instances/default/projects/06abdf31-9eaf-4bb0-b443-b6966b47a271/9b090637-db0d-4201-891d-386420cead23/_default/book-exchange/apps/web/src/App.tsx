@@ -4,6 +4,7 @@ import { useAuth } from './store/auth.store'
 import Login from './routes/Login'
 import Signup from './routes/Signup'
 import Onboarding from './routes/Onboarding'
+import AddBook from './routes/AddBook'
 
 function Guard({ children }: { children: JSX.Element }) {
   const { user, profile, loading } = useAuth()
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/onboarding" element={<OnboardingGate />} />
       <Route path="/" element={<Guard><div className="p-8">Welcome</div></Guard>} />
+      <Route path="/add-book" element={<Guard><AddBook /></Guard>} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   )
