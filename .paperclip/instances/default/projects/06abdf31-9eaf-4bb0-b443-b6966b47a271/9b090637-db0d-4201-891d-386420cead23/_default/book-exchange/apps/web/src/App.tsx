@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './store/auth.store'
 import Login from './routes/Login'
 import Signup from './routes/Signup'
+import Onboarding from './routes/Onboarding'
 
 function Guard({ children }: { children: JSX.Element }) {
   const { user, profile, loading } = useAuth()
@@ -13,6 +14,13 @@ function Guard({ children }: { children: JSX.Element }) {
   return children
 }
 
+function OnboardingGate() {
+  const { user, loading } = useAuth()
+  if (loading) return <div className="p-8">Loading…</div>
+  if (!user) return <Navigate to="/login" />
+  return <Onboarding />
+}
+
 export default function App() {
   const init = useAuth(s => s.init)
   useEffect(() => { init() }, [init])
@@ -21,6 +29,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/onboarding" element={<OnboardingGate />} />
       <Route path="/" element={<Guard><div className="p-8">Welcome</div></Guard>} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
