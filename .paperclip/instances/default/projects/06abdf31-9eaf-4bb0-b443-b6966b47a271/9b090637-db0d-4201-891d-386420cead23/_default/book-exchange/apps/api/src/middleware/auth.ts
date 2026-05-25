@@ -3,10 +3,6 @@ import { jwtVerify } from 'jose'
 import { env } from '../env.js'
 import { ApiError } from '../lib/response.js'
 
-declare module 'express-serve-static-core' {
-  interface Request { user?: { id: string; email?: string } }
-}
-
 const secret = new TextEncoder().encode(env.SUPABASE_JWT_SECRET)
 
 export const requireUser: RequestHandler = async (req, _res, next) => {
