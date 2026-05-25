@@ -3,6 +3,12 @@ import { afterAll, beforeAll } from 'vitest'
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import ws from 'ws'
 
+// Ensure env vars are set for unit tests that import app modules (no real Supabase needed)
+process.env.SUPABASE_URL ??= 'https://fake.supabase.co'
+process.env.SUPABASE_ANON_KEY ??= 'test_anon_key'
+process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'test_service_role_key'
+process.env.SUPABASE_JWT_SECRET ??= 'test-jwt-secret-for-unit-tests-only-min32ch'
+
 // Only create admin client when env vars are present (integration tests only)
 export let admin: SupabaseClient
 
