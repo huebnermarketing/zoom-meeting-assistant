@@ -312,9 +312,9 @@ swapsRouter.post('/:id/complete', requireUser, asyncH(async (req, res) => {
     .single()
   if (flagErr) throw ApiError.validation(flagErr.message)
 
-  const bothConfirmed =
-    (isRequester ? true : swap.requester_confirmed) &&
-    (isRequester ? swap.owner_confirmed : true)
+  // Use afterFlag (freshly-updated row) to avoid race condition where both
+  // parties call /complete simultaneously and each reads stale flags.
+  const bothConfirmed = afterFlag.requester_confirmed && afterFlag.owner_confirmed
 
   let finalSwap = afterFlag
 

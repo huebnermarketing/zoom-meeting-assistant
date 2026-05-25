@@ -80,7 +80,26 @@ export function registerSwapRoomHandlers(io: Server, socket: Socket): void {
   })
 
   // E4: typing — broadcast to room, no persist
-  socket.on('typing', ({ swapId }: { swapId: string }) => {
-    socket.to(`swap:${swapId}`).emit('typing', { userId, swapId })
+  // Auth check: verify sender is a participant of the swap before broadcasting.
+  socket.on('typing', async ({ swapId }: { swapId: string }) => {
+    try {
+      const { data: swap } = await supabaseAdmin
+        .from('swap_requests')
+        .select('requester_id, owner_id')
+        .eq('id', swapId)
+        .single()
+      if (!swap) return
+      if (swap.requester_id !== userId && swap.owner_id !== userId) return
+      socket.to(`swap:${swapId}`).emit('typing', { userId, swapId })
+    } catch (err) {
+      logger.error({ err }, 'typing error')
+    }
+  })
+
+  // Clean up rate-limit entries for this user on disconnect to prevent unbounded map growth.
+  socket.on('disconnect', () => {
+    for (const key of msgRateLimitMap.keys()) {
+      if (key.startsWith(`${userId}:`)) msgRateLimitMap.delete(key)
+    }
   })
 }
