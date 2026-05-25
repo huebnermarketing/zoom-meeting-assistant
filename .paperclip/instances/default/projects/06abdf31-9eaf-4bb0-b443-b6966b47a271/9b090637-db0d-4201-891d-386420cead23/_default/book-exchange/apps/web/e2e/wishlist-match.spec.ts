@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import {
   createTestUser, deleteTestUser, addWishlistEntry,
+  SUPABASE_CONFIGURED,
   type TestUser
 } from './helpers'
 
@@ -19,6 +20,10 @@ async function loginAs(page: import('@playwright/test').Page, user: TestUser) {
 }
 
 test.beforeAll(async () => {
+  if (!SUPABASE_CONFIGURED) {
+    test.skip()
+    return
+  }
   userA = await createTestUser('wishlist-a')
   userB = await createTestUser('wishlist-b')
 })

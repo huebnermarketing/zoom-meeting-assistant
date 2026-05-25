@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext } from '@playwright/test'
-import { createTestUser, deleteTestUser, createBook, type TestUser } from './helpers'
+import { createTestUser, deleteTestUser, createBook, SUPABASE_CONFIGURED, type TestUser } from './helpers'
 
 let userA: TestUser
 let userB: TestUser
@@ -14,6 +14,10 @@ async function loginAs(page: import('@playwright/test').Page, user: TestUser) {
 }
 
 test.beforeAll(async () => {
+  if (!SUPABASE_CONFIGURED) {
+    test.skip()
+    return
+  }
   userA = await createTestUser('notif-a')
   userB = await createTestUser('notif-b')
   // User A has a book that User B will request

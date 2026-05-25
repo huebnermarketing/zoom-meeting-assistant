@@ -9,6 +9,10 @@ const SUPABASE_URL = process.env.VITE_SUPABASE_URL ?? ''
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? ''
 const API_BASE = process.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api/v1'
 
+/** True only when the required Supabase env vars are set. Specs use this to skip gracefully in CI without credentials. */
+export const SUPABASE_CONFIGURED =
+  Boolean(process.env.VITE_SUPABASE_URL) && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)
+
 export interface TestUser {
   id: string
   email: string
