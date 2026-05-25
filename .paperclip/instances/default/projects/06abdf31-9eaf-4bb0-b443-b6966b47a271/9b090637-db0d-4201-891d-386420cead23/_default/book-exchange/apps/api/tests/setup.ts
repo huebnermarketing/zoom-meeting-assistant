@@ -12,7 +12,7 @@ if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     process.env.SUPABASE_SERVICE_ROLE_KEY,
     {
       auth: { autoRefreshToken: false, persistSession: false },
-      realtime: { transport: ws },
+      realtime: { transport: ws as unknown as typeof WebSocket },
     },
   )
 }
