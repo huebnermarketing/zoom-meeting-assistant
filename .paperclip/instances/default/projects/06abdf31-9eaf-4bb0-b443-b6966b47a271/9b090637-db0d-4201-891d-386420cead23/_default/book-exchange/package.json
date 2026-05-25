@@ -1,0 +1,17 @@
+{
+  "name": "book-exchange",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5",
+    "eslint": "9.0.0"
+  },
+  "engines": { "node": ">=20" },
+  "packageManager": "pnpm@9.0.0"
+}
