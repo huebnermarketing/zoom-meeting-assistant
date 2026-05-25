@@ -10,7 +10,7 @@ import type { Server as IoServer } from 'socket.io'
 
 export const swapsRouter = Router()
 
-const createSwapLimiter = rateLimit({
+export const createSwapLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 10,
   keyGenerator: (req) => req.user?.id ?? req.ip ?? 'unknown',
