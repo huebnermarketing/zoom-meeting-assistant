@@ -1,21 +1,7 @@
 import type { Server, Socket } from 'socket.io'
 import { supabaseAdmin } from '../supabase.js'
 import { logger } from '../logger.js'
-
-// Rate limiter: 30 messages per minute per swap per user
-const msgRateLimitMap = new Map<string, { count: number; resetAt: number }>()
-
-function checkMsgRateLimit(key: string): boolean {
-  const now = Date.now()
-  const entry = msgRateLimitMap.get(key)
-  if (!entry || now > entry.resetAt) {
-    msgRateLimitMap.set(key, { count: 1, resetAt: now + 60_000 })
-    return true
-  }
-  if (entry.count >= 30) return false
-  entry.count++
-  return true
-}
+import { checkMsgRateLimit, clearMsgRateLimitForUser } from '../lib/msgRateLimit.js'
 
 export function registerSwapRoomHandlers(io: Server, socket: Socket): void {
   const userId = socket.data.userId as string
@@ -98,8 +84,6 @@ export function registerSwapRoomHandlers(io: Server, socket: Socket): void {
 
   // Clean up rate-limit entries for this user on disconnect to prevent unbounded map growth.
   socket.on('disconnect', () => {
-    for (const key of msgRateLimitMap.keys()) {
-      if (key.startsWith(`${userId}:`)) msgRateLimitMap.delete(key)
-    }
+    clearMsgRateLimitForUser(userId)
   })
 }
