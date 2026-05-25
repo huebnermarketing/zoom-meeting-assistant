@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { z } from 'zod'
+import rateLimit from 'express-rate-limit'
 import { asyncH } from '../middleware/error.js'
 import { requireUser } from '../middleware/auth.js'
 import { ok, ApiError } from '../lib/response.js'
@@ -8,6 +9,15 @@ import { supabaseAdmin } from '../supabase.js'
 import type { Server as IoServer } from 'socket.io'
 
 export const swapsRouter = Router()
+
+const createSwapLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 10,
+  keyGenerator: (req) => req.user?.id ?? req.ip ?? 'unknown',
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: { code: 'RATE_LIMITED', message: 'Too many swap requests. Try again in an hour.' } },
+})
 
 // ---------------------------------------------------------------------------
 // Schemas
@@ -59,7 +69,7 @@ async function assertParticipant(swap: { requester_id: string; owner_id: string 
 // POST /swaps — create swap request
 // ---------------------------------------------------------------------------
 
-swapsRouter.post('/', requireUser, asyncH(async (req, res) => {
+swapsRouter.post('/', requireUser, createSwapLimiter, asyncH(async (req, res) => {
   const body = SwapCreate.parse(req.body)
   const userId = req.user!.id
 
